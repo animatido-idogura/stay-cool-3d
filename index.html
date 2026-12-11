@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY COOL | המקרר נכשל בלילה. אנחנו כבר מתקשרים.</title>
+<meta name="claude:search" content="אתר סיפור בעברית למוצר STAY COOL, ניטור טמפרטורה סלולרי למקררים מסחריים ולמשאיות קירור עם מוקד אנושי 24/7. הגלילה מובילה מצלמה בעולם תלת־ממדי חי דרך לילה אחד במטבח: המדחס נעצר, הסחורה מתחממת, ואז אותו לילה עם הקופסה, ההתראה, המוקד והטלפון, ולבסוף משאית קירור בדרך. בהמשך אפליקציה לדוגמה בתוך מסך טלפון, מחשבון מחירים, שאלות נפוצות וטופס הדגמה. עיצוב כהה וקולנועי, scrollytelling עם וידאו שנגלל פריים אחר פריים.">
+<meta name="description" content="STAY COOL מצמידה חיישן לכל מקרר ולכל משאית קירור, משדרת בסלולר עצמאי, ומוקד אנושי מתקשר אליכם ברגע שהטמפרטורה יוצאת מהטווח. מ-50 ₪ למקרר בחודש.">
+<meta name="theme-color" content="#05070d">
+<link rel="preload" href="fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+
+<div id="loader" role="status">
+  <p class="loader-word">STAY <b>COOL</b></p>
+  <p class="loader-line">מכבים את האורות במטבח</p>
+</div>
+
+<header class="nav">
+  <a class="wordmark" href="#top" data-goto="0" aria-label="STAY COOL, לראש העמוד">STAY <b>COOL</b></a>
+  <nav aria-label="ניווט ראשי">
+    <a href="#night" data-goto="1">הלילה</a>
+    <a href="#box" data-goto="4">הקופסה</a>
+    <a href="#dashboard">המסך</a>
+    <a href="#pricing">מחירים</a>
+    <a href="#faq">שאלות</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="sound" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>הפעלת קול</span></button>
+    <a class="btn" href="#lead">לתיאום הדגמה</a>
+  </div>
+</header>
+
+<aside class="hud" id="hud" data-state="ok" aria-live="off">
+  <p class="hud-clock" id="hudClock">23:00</p>
+  <p class="hud-fridge"><span id="hudName">מקרר ירקות</span> <strong id="hudTemp">4.1°</strong> <span id="hudState">בטווח</span></p>
+</aside>
+
+<main>
+<div id="journey">
+
+  <section class="ch on" id="top" style="--w:1.15">
+    <div class="copy">
+      <h1><span>המקרר נכשל בלילה.</span> <span>אנחנו כבר מתקשרים.</span></h1>
+      <p>STAY COOL מצמידה חיישן לכל מקרר, חדר קירור ומשאית קירור, משדרת בסלולר עצמאי, ומוקד אנושי מתקשר אליכם ברגע שהטמפרטורה יוצאת מהטווח. מ-50 ₪ למקרר בחודש.</p>
+      <div class="actions">
+        <a class="btn big" href="#lead">לתיאום הדגמה</a>
+        <a class="textlink" href="#night" data-goto="1">לגלול לילה אחד במטבח</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="night" style="--w:1.3">
+    <div class="copy">
+      <h2><span>02:31. המדחס נעצר.</span> <span>אף אחד לא שומע.</span></h2>
+      <p>סגרתם ב-23:00, המקררים מלאים בסחורה של מחר, וכולם הלכו לישון. מקררים לא מתקלקלים בשעות העבודה. הם מתקלקלים בלילה, בשבת ובחג.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.5">
+    <div class="copy">
+      <h2><span>כל דקה,</span> <span>עוד מעלה.</span></h2>
+      <p class="bigtemp"><strong class="bind-temp">4.6°</strong><span>הטווח המותר: 0° עד 5°</span></p>
+      <p>בלי רעש, בלי נורה, בלי אף אחד שיראה. הבשר, החלב והירקות מתחממים בשקט, והשעון ממשיך לרוץ.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.4">
+    <div class="copy">
+      <h2><span>06:30. הדלת נפתחת.</span> <span>מאוחר מדי.</span></h2>
+      <p>מקרר שלם בפח, שירות הצהריים בסימן שאלה, ושאלה אחת בלי תשובה: מתי זה קרה? הטופס שעל הקיר נבדק פעמיים ביום. התקלה קרתה ביניהן.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="box" style="--w:1.4">
+    <div class="copy">
+      <h2><span>אותו לילה.</span> <span>עם קופסה אחת.</span></h2>
+      <p>מחזירים את השעון ל-23:00. הפעם על המקרר יושבת STAY COOL: קופסה קטנה שמודדת, מזהה חריגה ומתריעה. גם כשהחשמל נופל וגם כשהאינטרנט נופל.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.6">
+    <div class="copy">
+      <h2><span>קטנה מבחוץ.</span> <span>מוקד שלם מבפנים.</span></h2>
+      <ul class="spec">
+        <li data-spec><strong>חיישן</strong> מודד את המקרר כל 60 שניות, יום ולילה.</li>
+        <li data-spec><strong>מעבד</strong> מאמת, מצפין וחותם כל מדידה בפחות משנייה.</li>
+        <li data-spec><strong>מודם סלולרי עצמאי</strong> לא תלוי ב-Wi-Fi של העסק.</li>
+        <li data-spec><strong>סוללת גיבוי</strong> ממשיכה לעבוד ולהתריע גם בהפסקת חשמל.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.3">
+    <div class="copy">
+      <h2><span>מצמידים למקרר.</span> <span>היא עושה את השאר.</span></h2>
+      <p>גשש דק עובר דרך גומיית הדלת, ולא נוגעים במערכת הקירור. מהרגע הזה כל מדידה נרשמת, עם שעה ותאריך, ונשמרת גם אם הקליטה נעלמת לרגע.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.4">
+    <div class="copy">
+      <h2><span>02:47. הפעם</span> <span>מישהו שם לב.</span></h2>
+      <p>רבע שעה רצופה מחוץ לטווח, והקופסה מתריעה. פתיחת דלת או העמסת סחורה לא מקפיצות אותה. רק תקלה אמיתית.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.5">
+    <div class="copy">
+      <h2><span>החשמל נפל.</span> <span>ההתראה יוצאת.</span></h2>
+      <p>כשהחשמל או האינטרנט של העסק נופלים, רוב המערכות פשוט שותקות. לקופסה יש סוללה משלה וקו סלולרי משלה, והאות עושה את הדרך לבד.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.6">
+    <div class="copy">
+      <h2><span>הודעה מפספסים.</span> <span>שיחה מהמוקד, לא.</span></h2>
+      <ol class="steps">
+        <li><b>02:47</b><span>התראה באפליקציה ובוואטסאפ, עם כפתור אחד: ראיתי, אני מטפל.</span></li>
+        <li><b>02:57</b><span>לא אישרתם? מוקדן אנושי מתקשר אליכם.</span></li>
+        <li><b>כל שעה</b><span>תזכורת, כל עוד התקלה נמשכת.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.4">
+    <div class="copy">
+      <h2><span>02:57. הטלפון</span> <span>שלכם מצלצל.</span></h2>
+      <p>מעבירים את הסחורה למקרר השכן ומזמינים טכנאי. בלילה לדוגמה הזה, 92 דקות אחרי ההתראה המקרר חזר ל-4.1 מעלות.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.4">
+    <div class="copy">
+      <h2><span>06:30. הדלת נפתחת.</span> <span>הכול קר.</span></h2>
+      <p>אותו לילה, אותה תקלה. ההבדל היחיד: ידעתם בזמן.</p>
+      <div class="actions">
+        <a class="btn big" href="#lead">לתיאום הדגמה</a>
+        <a class="textlink" href="#road" data-goto="12">וכשהסחורה יוצאת לדרך?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="road" style="--w:1.4">
+    <div class="copy">
+      <h2><span>גם על הכביש.</span> <span>אותה קופסה.</span></h2>
+      <p>STAY COOL מתאימה גם למשאיות ולהובלה בקירור. הקופסה משדרת בקו סלולרי משלה, ולכן אתם ממשיכים לראות את הטמפרטורה גם אחרי שהסחורה יצאה מהמחסן.</p>
+    </div>
+  </section>
+
+  <section class="ch" style="--w:1.7">
+    <div class="copy">
+      <h2><span>חריגה בארגז הקירור?</span> <span>יודעים לפני הפריקה.</span></h2>
+      <p>אותה התראה, אותו כפתור, אותה שיחה מהמוקד. וכל מדידה מהדרך נשמרת בדוח, עם שעה ותאריך.</p>
+      <div class="actions">
+        <a class="btn big" href="#lead">לתיאום הדגמה</a>
+        <a class="textlink" href="#pricing">כמה זה עולה</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="hotspots" aria-hidden="true">
+  <button class="hotspot" type="button" tabindex="-1"><i></i><span>חיישן</span></button>
+  <button class="hotspot" type="button" tabindex="-1"><i></i><span>מעבד</span></button>
+  <button class="hotspot" type="button" tabindex="-1"><i></i><span>מודם סלולרי</span></button>
+  <button class="hotspot" type="button" tabindex="-1"><i></i><span>סוללת גיבוי</span></button>
+</div>
+
+<section class="flow dash" id="dashboard">
+  <div class="dash-copy">
+    <h2 data-in>כל המקררים, כל הסניפים. מסך אחד.</h2>
+    <p data-in>ירוק, כתום או אדום לכל מקרר, לכל חדר קירור ולכל משאית, בטלפון ובמחשב, בעברית מלאה. כמה משתמשים, סניפים ורכבים שתרצו.</p>
+    <ul class="dash-list">
+      <li data-in><strong>גרפים מ-6 שעות ועד חודש</strong> עם הטווח המותר מסומן, כדי לראות מתי בדיוק זה התחיל.</li>
+      <li data-in><strong>ייצוא לאקסל</strong> לתיק HACCP ולמבקר משרד הבריאות, במקום טופס ידני.</li>
+      <li data-in><strong>שבעה סוגי התראות</strong> חם מדי, קר מדי, חזרה לטווח, חיישן שלא משדר, הפסקת חשמל, סוללה חלשה ותזכורת שעתית.</li>
+    </ul>
+  </div>
+  <div class="dash-stage p3d" id="p3d" data-in>
+    <canvas id="phoneGL" aria-hidden="true"></canvas>
+    <div class="phone" id="app" aria-label="אפליקציית STAY COOL, מסך לדוגמה">
+      <div class="ph-screen" data-lenis-prevent>
+        <div class="ph-status" aria-hidden="true"><span dir="ltr">02:47</span><i class="ph-island"></i><span class="ph-sig"><i></i><i></i><i></i><i></i><b>LTE</b></span></div>
+        <header class="ap-head"><p class="ap-brand" dir="ltr">STAY <b>COOL</b></p><p class="ap-live">חי</p></header>
+        <div class="ap-sum">
+          <svg class="ap-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rg-bg" cx="60" cy="60" r="50"/><circle class="rg-ok" id="apRing" cx="60" cy="60" r="50"/></svg>
+          <div><p class="ap-big"><strong id="apOk">13</strong> מתוך <span id="apAll">14</span></p><p class="ap-sub">יחידות קירור בטווח, בשלושה אתרים</p></div>
+        </div>
+        <div class="ap-tabs" role="group" aria-label="בחירת אתר">
+          <button type="button" data-site="center" aria-selected="true">סניף מרכז<i>1</i></button>
+          <button type="button" data-site="north" aria-selected="false">סניף צפון<i hidden></i></button>
+          <button type="button" data-site="fleet" aria-selected="false">משאיות<i hidden></i></button>
+        </div>
+        <div class="ap-alert" id="apAlert" data-kind="hot" aria-live="polite"></div>
+        <ul class="ap-list" id="apList"></ul>
+        <figure class="ap-chart">
+          <figcaption><span id="apChartTitle">מקרר ירקות, 6 שעות אחרונות</span><b id="apChartNow" dir="ltr" data-st="hot">7.4°</b></figcaption>
+          <svg id="apChart" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-label="גרף טמפרטורה של היחידה שנבחרה"></svg>
+          <p id="apChartFoot"></p>
+          <div class="ap-periods" role="group" aria-label="טווח הזמן בגרף">
+            <button type="button" data-period="h6" aria-pressed="true">6 שעות</button>
+            <button type="button" data-period="d1" aria-pressed="false">יממה</button>
+            <button type="button" data-period="d7" aria-pressed="false">שבוע</button>
+            <button type="button" data-period="d30" aria-pressed="false">חודש</button>
+          </div>
+        </figure>
+        <nav class="ap-nav" aria-hidden="true"><span class="cur">יחידות</span><span>התראות<i>1</i></span><span>דוחות</span><span>הגדרות</span></nav>
+      </div>
+    </div>
+    <aside class="dash-note wa" data-float="-70">
+      <p class="dn-top"><b>וואטסאפ</b><span dir="ltr">02:47</span></p>
+      <p>STAY COOL: מקרר ירקות בסניף מרכז ב-<span dir="ltr">7.4°</span>, מחוץ לטווח 15 דקות.</p>
+      <p class="dn-btn">ראיתי, אני מטפל</p>
+    </aside>
+    <aside class="dash-note xl" data-float="60">
+      <p class="dn-top"><b>ייצוא לאקסל</b><span>HACCP</span></p>
+      <p>1,440 מדידות ביממה לכל יחידה, כל אחת עם שעה ותאריך.</p>
+    </aside>
+    <p class="dash-cap">המסך להמחשה, עם נתוני דוגמה. גררו כדי לסובב את הטלפון, ולחצו על סניף, על יחידה או על טווח זמן.</p>
+  </div>
+</section>
+
+<section class="flow uses" id="uses">
+  <h2 data-in>לא רק מקררים. גם על הכביש, ובכל מקום שבו טמפרטורה היא כסף.</h2>
+  <ul class="uses-list">
+    <li data-in><b>מזון</b><span>מסעדות, קונדיטוריות, אטליזים, מכולות, קייטרינג ורשתות. מקררים, מקפיאים וויטרינות חמות.</span><em>-25° עד 95°</em></li>
+    <li data-in><b>משאיות והובלה בקירור</b><span>משאיות קירור, רכבי חלוקה ונגררים. הקופסה נוסעת עם הסחורה ומשדרת בסלולר לאורך כל המסלול. אם הקליטה נעלמת בדרך, המדידות נשמרות ונשלחות כשהיא חוזרת.</span><em>קירור והקפאה</em></li>
+    <li data-in><b>תרופות ומעבדות</b><span>בתי מרקחת, מרפאות ומחסני תרופות. חיישן בתוך בקבוקון גליקול מגיב לחום לאט, כמו התרופה עצמה, וכל מעלה מתועדת עם חותמת זמן.</span><em>2° עד 8°</em></li>
+    <li data-in><b>חדרי שרתים ותקשורת</b><span>כשהמיזוג נעצר והחדר מתחמם, אתם יודעים לפני שהציוד נפגע.</span><em>18° עד 27°</em></li>
+    <li data-in><b>מיזוג, מים ושמנים</b><span>אקווריומים, מכלים ומערכות מיזוג, עם גשש טבול.</span><em>-55° עד 125°</em></li>
+    <li data-in><b>חשמל ומחסנים</b><span>התראת חום מוקדמת בלוחות חשמל, חדרי מצברים, מחסנים, מפעלים ובתי אבות.</span><em>לפי הצורך</em></li>
+  </ul>
+</section>
+
+<section class="flow pricing" id="pricing">
+  <div class="price-head">
+    <h2 data-in>מחיר פשוט, לכל מקרר.</h2>
+    <p data-in>הזיזו את הסרגל וראו מה יוצא לכם. המחירים לפני מע״מ, והציוד נשאר שלנו.</p>
+  </div>
+  <div class="calc" data-in>
+    <label for="fridges">כמה מקררים יש לכם? <output id="fridgesOut" for="fridges">6</output></label>
+    <input id="fridges" type="range" min="3" max="40" step="1" value="6">
+    <fieldset>
+      <legend class="sr">אופן התשלום</legend>
+      <label><input type="radio" name="billing" value="year" checked><span>שנתי מראש</span></label>
+      <label><input type="radio" name="billing" value="month"><span>חודשי</span></label>
+    </fieldset>
+  </div>
+  <div class="price-out" data-in aria-live="polite">
+    <p class="price-total"><strong id="priceTotal">300</strong><span>₪ לחודש</span></p>
+    <p class="price-meta"><span id="pricePlan">STAY COOL עסק</span>, <b id="priceRate">50</b> ₪ למקרר, <span id="priceBilling">בתשלום שנתי מראש</span>.</p>
+    <p class="price-meta">פיקדון ציוד חד־פעמי: <b id="priceDeposit">600</b> ₪, מוחזר כשמחזירים את הציוד.</p>
+  </div>
+  <table class="plans" data-in>
+    <caption class="sr">מחירון STAY COOL לפי מספר מקררים</caption>
+    <thead><tr><th scope="col">מסלול</th><th scope="col">מקררים</th><th scope="col">שנתי מראש</th><th scope="col">חודשי</th></tr></thead>
+    <tbody>
+      <tr data-plan="biz"><th scope="row">עסק</th><td>3 עד 9</td><td>50 ₪</td><td>59 ₪</td></tr>
+      <tr data-plan="plus"><th scope="row">עסק פלוס</th><td>10 עד 19</td><td>37.50 ₪</td><td>44.25 ₪</td></tr>
+      <tr data-plan="net"><th scope="row">רשת</th><td>20 ומעלה</td><td>25 ₪</td><td>29.50 ₪</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="flow faq" id="faq">
+  <h2 data-in>שאלות ותשובות</h2>
+  <div class="faq-list">
+    <details data-in open><summary>צריך Wi-Fi בעסק?</summary><p>לא. לכל קופסה יש מודם סלולרי וקו משלה, והיא לא נוגעת ברשת של העסק. אם הקליטה נעלמת לרגע, המדידות נשמרות בקופסה ונשלחות כשהיא חוזרת.</p></details>
+    <details data-in><summary>ומה קורה בהפסקת חשמל?</summary><p>הקופסה עוברת לסוללת הגיבוי, ממשיכה למדוד ושולחת התראה נפרדת על הפסקת החשמל עצמה.</p></details>
+    <details data-in><summary>כל פתיחת דלת תקפיץ לי התראה?</summary><p>לא. ההתראה יוצאת רק אחרי זמן רצוף מחוץ לטווח. ברירת המחדל היא 15 דקות, ואפשר לקבוע אחרת לכל מקרר.</p></details>
+    <details data-in><summary>איך מתקינים?</summary><p>מצמידים את הקופסה למקרר ומעבירים גשש דק דרך גומיית הדלת. לא נוגעים במערכת הקירור ולא קודחים במקרר.</p></details>
+    <details data-in><summary>מה קורה אם לא ראיתי את ההודעה?</summary><p>אם לא אישרתם בתוך עשר דקות, מוקדן אנושי מתקשר אליכם. כל עוד התקלה נמשכת תקבלו גם תזכורת פעם בשעה.</p></details>
+    <details data-in><summary>של מי הציוד?</summary><p>הציוד נשאר של STAY COOL. משלמים פיקדון חד־פעמי של 300 ₪ לחבילה של עד 3 מקררים ועוד 100 ₪ לכל מקרר נוסף, והוא מוחזר כשמחזירים את הציוד.</p></details>
+    <details data-in><summary>זה מתאים גם למשאיות קירור?</summary><p>כן. הקופסה לא תלויה ברשת של אף מבנה: יש לה קו סלולרי וסוללת גיבוי משלה, ולכן היא עובדת גם בארגז קירור של משאית או של רכב חלוקה. הנהג ומנהל הצי רואים את אותה טמפרטורה באפליקציה, ומקבלים את אותה התראה.</p></details>
+    <details data-in><summary>זה מתאים גם לתרופות?</summary><p>כן. לתרופות ולמעבדות יש גשש בתוך בקבוקון גליקול, שמתנהג כמו התרופה ולא כמו האוויר שסביבה, וכל מדידה נשמרת עם חותמת זמן לביקורת.</p></details>
+  </div>
+</section>
+
+<section class="flow lead" id="lead">
+  <div class="lead-copy">
+    <h2 data-in>רוצים לראות את זה על המקרר שלכם?</h2>
+    <p data-in>השאירו פרטים ונתאם הדגמה. אנחנו בשלב פיילוט עם מספר קטן של עסקים.</p>
+  </div>
+  <form id="leadForm" novalidate data-in>
+    <label>שם מלא<input name="name" autocomplete="name" required></label>
+    <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+\-\s]{9,15}"></label>
+    <label>שם העסק<input name="business" autocomplete="organization" required></label>
+    <label>עיר<input name="city" autocomplete="address-level2"></label>
+    <label>מקררים או משאיות<select name="fridges"><option>3 עד 9</option><option>10 עד 19</option><option>20 ומעלה</option></select></label>
+    <button class="btn dark big" type="submit">תאמו לי הדגמה</button>
+    <p id="leadNote" role="status"></p>
+  </form>
+</section>
+
+<footer class="foot">
+  <p class="foot-line">ניטור טמפרטורה חכם עם מוקד אנושי 24/7.</p>
+  <nav aria-label="ניווט תחתון"><a href="#top" data-goto="0">לראש העמוד</a><a href="#pricing">מחירים</a><a href="#faq">שאלות</a><a href="#lead">תיאום הדגמה</a></nav>
+  <p class="foot-word" aria-hidden="true">STAY <b>COOL</b></p>
+</footer>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
